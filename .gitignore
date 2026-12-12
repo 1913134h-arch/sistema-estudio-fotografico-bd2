@@ -1,0 +1,9 @@
+*.class
+*.war
+*.log
+.DS_Store
+Thumbs.db
+target/
+build/
+.idea/
+.vscode/
