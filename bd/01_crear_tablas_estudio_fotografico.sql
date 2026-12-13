@@ -1,3 +1,7 @@
+cd "/mnt/c/Users/gabyc/OneDrive/Escritorio/proyec_fotog_bases"
+mkdir -p bd
+
+cat << 'EOF' > bd/01_crear_tablas_estudio_fotografico.sql
 CREATE DATABASE IF NOT EXISTS estudio_fotografico_bd2
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
@@ -9,7 +13,7 @@ CREATE TABLE usuarios (
     nombre VARCHAR(100) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    rol ENUM('ADMIN', 'ASISTENTE') NOT NULL DEFAULT 'ASISTENTE',
+    rol ENUM('ADMIN', 'FOTOGRAFO', 'RECEPCIONISTA') NOT NULL DEFAULT 'RECEPCIONISTA',
     activo TINYINT(1) NOT NULL DEFAULT 1,
     fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -54,7 +58,7 @@ CREATE TABLE reservas (
     total DECIMAL(10,2) NOT NULL,
     saldo_pendiente DECIMAL(10,2) NOT NULL,
     estado_pago ENUM('PENDIENTE', 'ANTICIPO', 'PAGADO') NOT NULL DEFAULT 'PENDIENTE',
-    estado_produccion ENUM('AGENDADA', 'REALIZADA', 'EN_EDICION', 'ENTREGADA', 'CANCELADA') NOT NULL DEFAULT 'AGENDADA',
+    estado_produccion ENUM('SOLICITADA', 'AGENDADA', 'REALIZADA', 'EN_EDICION', 'ENTREGADA', 'CANCELADA') NOT NULL DEFAULT 'AGENDADA',
     observaciones TEXT,
     fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_reserva_cliente FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
@@ -91,3 +95,4 @@ CREATE TABLE pagos (
 
 CREATE INDEX idx_reservas_fecha_hora ON reservas(fecha_sesion, hora_inicio);
 CREATE INDEX idx_pagos_reserva ON pagos(id_reserva);
+EOF
