@@ -1,5 +1,4 @@
-cd "/mnt/c/Users/gabyc/OneDrive/Escritorio/proyec_fotog_bases"
-mkdir -p bd
+
 
 cat << 'EOF' > bd/01_crear_tablas_estudio_fotografico.sql
 CREATE DATABASE IF NOT EXISTS estudio_fotografico_bd2
